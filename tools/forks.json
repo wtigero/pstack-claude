@@ -44,7 +44,7 @@
     },
     "plugins/pstack/skills/poteto-mode/playbooks/autopilot-full.md": {
       "kind": "policy",
-      "why": "Owners stop at merge-ready and the operator clicks every merge, with the patch-id rule governing re-verification if trunk moves first, instead of each owner merging after a clean verdict, and the root writes the program objective into standing orders on the go and re-reads it each tick, arms the tick as a dynamic-mode /loop, states the program's size before the first owner starts and waits for the operator's go above three owners, scopes review lanes to what the diff breaks, and stops a PR at two fix-forwards.",
+      "why": "Owners stop at merge-ready and the operator clicks every merge, with the patch-id rule governing re-verification if trunk moves first, instead of each owner merging after a clean verdict, and the root writes the program objective into standing orders on the go and re-reads it each tick, arms the tick as a dynamic-mode /loop, states the program's size before the first owner starts and waits for the operator's go above three owners, scopes review lanes to what the diff breaks, and stops a PR at two fix-forwards. Checks wake-up support before the first owner starts and defers unattended work if unavailable.",
       "since": "0.9.39",
       "upstream": "not-proposed"
     },
@@ -56,7 +56,7 @@
     },
     "plugins/pstack/skills/poteto-mode/playbooks/babysit.md": {
       "kind": "policy",
-      "why": "Requires confirming that the first status read reports the requested PR or stack, and naming the merge frontier, before acting on it, and reports the watcher's behind-base gate to the branch owner instead of resolving it, as it does a conflict.",
+      "why": "Requires confirming that the first status read reports the requested PR or stack, and naming the merge frontier, before acting on it, and reports the watcher's behind-base gate to the branch owner instead of resolving it, as it does a conflict. Pins status to the pushed head, uses REST when the proxy refuses GraphQL, and limits polling to the active turn when there is no wake-up.",
       "since": "0.9.39",
       "upstream": "not-proposed"
     },
@@ -104,7 +104,7 @@
     },
     "plugins/pstack/skills/poteto-mode/playbooks/shipping.md": {
       "kind": "policy",
-      "why": "Lands one PR at a time under the user's landing authority, cancelling pending merges before any chain change, merging only under a service-enforced head condition, arming auto-merge or a queue only behind repository rules that enforce the verdict, and confirming each landing in the destination's history before advancing, with verifiers that drive the real surface through the driver skill in their own worktrees, a matching patch-id that keeps a review only after its applicability to the new base is checked, and the watcher owning blocker classification, with a branch behind its base routed to the topology owner.",
+      "why": "Lands one PR at a time under the user's landing authority, cancelling pending merges before any chain change, merging only under a service-enforced head condition, arming auto-merge or a queue only behind repository rules that enforce the verdict, and confirming each landing in the destination's history before advancing, with verifiers that drive the real surface through the driver skill in their own worktrees, a matching patch-id that keeps a review only after its applicability to the new base is checked, and the watcher owning blocker classification, with a branch behind its base routed to the topology owner. Stops at merge-ready when the GitHub proxy refuses GraphQL or an otherwise eligible merge needs a wake-up the session lacks. Reports a gated merge already pending on entry without cancelling it solely for that wake-up limit.",
       "since": "0.9.34",
       "upstream": "not-proposed"
     },
@@ -359,6 +359,12 @@
       "why": "Loads Commander from the shared user cache so the retained orch CLI can start in a fresh installation.",
       "since": "0.9.177",
       "upstream": "not-proposed"
+    },
+    "plugins/pstack/skills/poteto-mode/playbooks/autonomous-run.md": {
+      "kind": "policy",
+      "why": "Backports the 0.9.177 wake-up check before the first iteration and applies the fork delegation policy to event watchers.",
+      "since": "0.9.177",
+      "upstream": "not-proposed"
     }
   },
   "thermos": {
@@ -379,6 +385,14 @@
       "since": "0.9.104",
       "upstream": "not-proposed",
       "why": "Applies the shared single-agent delegation gate before dispatch."
+    }
+  },
+  "cursor-team-kit": {
+    "plugins/pstack/skills/fix-ci/SKILL.md": {
+      "kind": "policy",
+      "why": "Uses the check runs and commit statuses REST reads when the GitHub proxy refuses GraphQL.",
+      "since": "0.9.177",
+      "upstream": "not-proposed"
     }
   }
 }

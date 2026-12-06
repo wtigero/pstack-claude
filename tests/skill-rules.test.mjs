@@ -112,6 +112,41 @@ const rules = [
     phrase: "severity decides its artifact, not where it turned up",
   },
   {
+    source: "0.9.177 Babysit waits for the pushed head",
+    file: "poteto-mode/playbooks/babysit.md",
+    phrase: "pass `--head <sha>` with the pushed commit",
+  },
+  {
+    source: "0.9.177 Codex counts unknown wake-up support as unavailable",
+    file: "poteto-mode/references/codex-tools.md",
+    phrase: "When you can't tell, count it as no wake-up.",
+  },
+  {
+    source: "0.9.177 Codex applies the wake-up check to unattended /loop prompts",
+    file: "poteto-mode/references/codex-tools.md",
+    phrase: "apply step 2 of [Autonomous run](../playbooks/autonomous-run.md) whichever playbook or skill runs it",
+  },
+  {
+    source: "0.9.177 Autonomous run checks before its first iteration",
+    file: "poteto-mode/playbooks/autonomous-run.md",
+    phrase: "Say so before the first iteration, and run only while the turn is active.",
+  },
+  {
+    source: "0.9.177 Autopilot checks before the first owner",
+    file: "poteto-mode/playbooks/autopilot-full.md",
+    phrase: "start no unattended work and report the limit to the operator before the first owner starts",
+  },
+  {
+    source: "0.9.177 Shipping stops at merge-ready without a wake-up",
+    file: "poteto-mode/playbooks/shipping.md",
+    phrase: "Request no merge that can outlast the turn, queued or automatic, and start no unattended work.",
+  },
+  {
+    source: "0.9.177 Shipping keeps a gated merge pending on entry",
+    file: "poteto-mode/playbooks/shipping.md",
+    phrase: "The limit alone is no reason to cancel a gated merge already pending on entry.",
+  },
+  {
     source: "#86 confirm the first status read",
     file: "poteto-mode/playbooks/babysit.md",
     phrase: "confirm that the PR or stack it reports matches the request",
