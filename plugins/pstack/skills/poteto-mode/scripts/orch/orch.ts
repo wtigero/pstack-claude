@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 
-import { ensureDependenciesInstalled } from "../bootstrap.ts";
+import { ensureDependenciesInstalled, loadCommander } from "../bootstrap.ts";
 import {
   NotFoundError,
   UsageError,
@@ -24,7 +24,7 @@ const {
   CommanderError,
   InvalidArgumentError,
   Option,
-} = await import("commander");
+} = await loadCommander();
 type Command = InstanceType<typeof CommanderCommand>;
 
 const DISPLAY_LIMIT = 4;

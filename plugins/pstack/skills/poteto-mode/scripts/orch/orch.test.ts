@@ -1438,7 +1438,11 @@ describe("orch CLI", () => {
 
   it("accepts ORCH_STORE and emits complete JSON", async () => {
     const directory = await makeDirectory();
-    const env = { PATH: process.env.PATH, ORCH_STORE: directory };
+    const env = {
+      PATH: process.env.PATH,
+      XDG_CACHE_HOME: process.env.XDG_CACHE_HOME,
+      ORCH_STORE: directory,
+    };
     expect(runCli(["init"], env).code).toBe(0);
 
     const added = runCli(

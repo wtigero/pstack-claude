@@ -24,3 +24,6 @@ watch-pr/fakes.test-helper.ts
 # Upstream stopped formatting github.test.ts with Prettier at 96dec8e;
 # keeping its wrapping keeps the fork small.
 watch-pr/github.test.ts
+
+# Replay fixtures keep the recorder's one-line rows.
+watch-pr/replay/fixtures/
